@@ -15,15 +15,16 @@ public class MyPlugin implements IPlugin
     public boolean init() {
         IUIController uiController = ICore.getInstance().getUIController();
 
-        MenuItem menuItem = uiController.createMenuItem("Menu 1", "My Menu Item");
+        MenuItem menuItem = uiController.createMenuItem("E-Commerce", "Open Store");
         menuItem.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-                System.out.println("I've been clicked!");
+                System.out.println("E-Commerce menu clicked!");
             }
         });
 
-        uiController.createTab("new tab", new Rectangle(200,200, Color.LIGHTSTEELBLUE));
+        br.edu.ifba.inf008.plugins.ui.EcommerceUI ui = new br.edu.ifba.inf008.plugins.ui.EcommerceUI();
+        uiController.createTab("E-Commerce", ui.getView());
 
         return true;
     }
